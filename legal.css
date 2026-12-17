@@ -1,0 +1,29 @@
+/* Terms of service and privacy policy pages. */
+:root{color-scheme:light;--ink:#15132a;--mute:#5d5a75;--line:#e3e1ef;--alt:#f5f4fb;--v:#5b4ce0;--v2:#4a3cc9}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:22px;color:var(--ink);text-decoration:none;letter-spacing:-.02em;margin-right:auto}
+.logo b{color:var(--v2)}.logo img{width:28px;height:28px}
+header nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;margin-left:16px}
+header nav a[aria-current]{color:var(--v2)}
+.draft{background:#fff4d6;border-bottom:1px solid #f0d58a;color:#6b4e00;padding:10px 24px;font-size:14px;font-weight:600;text-align:center}
+main{max-width:760px;margin:0 auto;padding:48px 24px 72px}
+h1{font-size:clamp(30px,5vw,42px);letter-spacing:-.03em;line-height:1.15;margin:0 0 8px}
+.updated{color:var(--mute);margin:0 0 28px;font-size:15px}
+.summary{background:var(--alt);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:0 0 36px}
+.summary h2{margin-top:0}
+h2{font-size:21px;letter-spacing:-.01em;margin:40px 0 10px;scroll-margin-top:20px}
+h3{font-size:16px;margin:22px 0 6px}
+p,li{font-size:16px}ul{padding-left:22px}li{margin:4px 0}
+a{color:var(--v2)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--alt)}
+mark.todo{background:#ffe38a;color:#5a3d00;padding:0 4px;border-radius:4px;font-weight:600}
+.toc{columns:2;gap:24px;font-size:15px;margin:0 0 8px;padding-left:20px}
+.toc li{break-inside:avoid;margin:0 0 4px}
+footer{padding:20px 24px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;text-align:center}
+footer a{color:var(--mute);margin:0 8px}
+a:focus-visible{outline:3px solid #6fe0bf;outline-offset:2px}
+@media(max-width:600px){.toc{columns:1}header nav a{margin:0 14px 0 0}}

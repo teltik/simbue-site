@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found · Simbue</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#5b4ce0">
+<script>
+/* The site is one page with #sections. Plain addresses for those sections
+   (simbue.com/pricing and so on) go straight to the right one. */
+(function () {
+  var SECTIONS = ["home", "features", "console", "developers", "pricing"];
+  var path = location.pathname.toLowerCase().replace(/\/+$/, "").replace(/\.html$/, "").replace(/^\//, "");
+  if (SECTIONS.indexOf(path) !== -1) location.replace("/#" + path);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#15132a;--mute:#5d5a75;--line:#e3e1ef;--alt:#f5f4fb;--v:#5b4ce0;--v2:#4a3cc9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:radial-gradient(700px 420px at 90% 0,#ece8ff 0,transparent 70%),#fff}
+header{padding:18px 24px;border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:22px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--v2)}.logo img{width:28px;height:28px}
+main{flex:1;display:grid;place-items:center;padding:48px 24px}
+.box{max-width:560px;text-align:center}
+.code{font-weight:800;font-size:14px;letter-spacing:.12em;color:var(--v);background:#5b4ce014;border-radius:999px;padding:6px 14px;display:inline-block}
+h1{font-size:clamp(32px,6vw,48px);letter-spacing:-.03em;line-height:1.1;margin:18px 0 12px}
+p{color:var(--mute);font-size:17px;line-height:1.55;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:#fff}
+.btn.p{background:var(--v);border-color:var(--v);color:#fff}.btn.p:hover{background:var(--v2)}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.links{margin-top:36px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;font-size:15px}
+.links a{color:var(--v2);text-decoration:none;font-weight:600}.links a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid #6fe0bf;outline-offset:2px}
+footer{padding:20px 24px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/"><img src="/favicon.svg" alt=""><span>sim<b>bue</b></span></a></header>
+<main><div class="box">
+  <span class="code">404</span>
+  <h1>This page isn't here</h1>
+  <p>The address may be mistyped, or the page has moved. Everything about Simbue is on the main site.</p>
+  <div class="cta"><a class="btn p" href="/">Go to simbue.com</a><a class="btn" href="https://console.simbue.com/admin/">Sign in</a></div>
+  <nav class="links" aria-label="Site sections"><a href="/#features">Features</a><a href="/#console">Console</a><a href="/#developers">Developers</a><a href="/#pricing">Pricing</a></nav>
+</div></main>
+<footer>© 2026 Simbue · simbue.com</footer>
+</body>
+</html>
