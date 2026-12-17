@@ -454,7 +454,7 @@ main.view{overflow-x:clip}
   <a class="nl" href="#console" data-v="console">Console</a>
   <a class="nl" href="#developers" data-v="developers">Developers</a>
   <a class="nl" href="#pricing" data-v="pricing">Pricing</a>
-  <a class="nl" href="https://streaming.kosherphone.com/admin/">Sign in</a>
+  <a class="nl" href="https://console.simbue.com/admin/">Sign in</a>
   <a class="btn p" href="https://tinyurl.com/meet-davidgoodman">Book a demo</a>
   </div>
 </div></nav>
@@ -550,8 +550,8 @@ main.view{overflow-x:clip}
     <div class="chips" id="evchips"></div>
     <div class="cta"><a class="btn o" href="#developers">Read the developer overview</a></div>
   </div>
-  <div class="code"><button class="copy" data-c="curl https://streaming.kosherphone.com/v1/lines -H &quot;Authorization: Bearer sk_live_…&quot;">Copy</button><span class="c"># List your lines</span>
-curl https://streaming.kosherphone.com/v1/lines \
+  <div class="code"><button class="copy" data-c="curl https://console.simbue.com/v1/lines -H &quot;Authorization: Bearer sk_live_…&quot;">Copy</button><span class="c"># List your lines</span>
+curl https://console.simbue.com/v1/lines \
   -H <span class="s">"Authorization: Bearer sk_live_…"</span>
 
 <span class="c"># Or send the key as X-API-Key.</span>
@@ -603,15 +603,15 @@ curl https://streaming.kosherphone.com/v1/lines \
     <h2 style="margin-top:36px">Event webhook</h2>
     <p>Set one endpoint URL and choose the events you want, or leave all selected. Each delivery is signed with your secret so you can verify it came from Simbue. Send a test event, see recent deliveries, pause without losing settings.</p>
   </div>
-  <div class="code"><button class="copy" data-c="curl https://streaming.kosherphone.com/v1/lines -H &quot;Authorization: Bearer sk_live_…&quot;">Copy</button><span class="c"># Quick start</span>
-curl https://streaming.kosherphone.com/v1/lines \
+  <div class="code"><button class="copy" data-c="curl https://console.simbue.com/v1/lines -H &quot;Authorization: Bearer sk_live_…&quot;">Copy</button><span class="c"># Quick start</span>
+curl https://console.simbue.com/v1/lines \
   -H <span class="s">"Authorization: Bearer sk_live_…"</span></div>
 </div></section>
 <section class="band" id="api-ref"><div class="wrap">
   <h2>API reference</h2>
   <p class="lead">The Guardian API lets any channel you run, voice or text, use Simbue's detection and action engine. Open a session when a call or thread starts, stream in what each side says, and Simbue judges it against the line's active rules and tells you what to do.</p>
   <div class="apimeta">
-    <div><span>Base URL</span><code>https://streaming.kosherphone.com</code></div>
+    <div><span>Base URL</span><code>https://console.simbue.com</code></div>
     <div><span>Auth</span><code>x-api-key: sk_live_…</code></div>
     <div><span>Format</span><code>JSON over HTTPS</code></div>
   </div>
@@ -702,7 +702,7 @@ curl https://streaming.kosherphone.com/v1/lines \
 
 <footer class="band" style="padding-block:36px"><div class="wrap">
   <div><span style="font-weight:800;color:#fff;font-size:18px">sim<span style="color:#b9b0ff">bue</span></span><div style="margin-top:6px">Real carrier lines, programmable.</div></div>
-  <div class="fl"><a href="#home">Product</a><a href="#features">Features</a><a href="#console">Console</a><a href="#developers">Developers</a><a href="#pricing">Pricing</a><a href="https://streaming.kosherphone.com/admin/">Sign in</a></div>
+  <div class="fl"><a href="#home">Product</a><a href="#features">Features</a><a href="#console">Console</a><a href="#developers">Developers</a><a href="#pricing">Pricing</a><a href="https://console.simbue.com/admin/">Sign in</a></div>
   <div>© 2026 Simbue · simbue.com</div>
 </div></footer>
 
@@ -888,7 +888,7 @@ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lb.hidden
 const EP=[
  {g:'Sessions',id:'open',m:'POST',p:'/v1/detect/sessions',t:'Open a session',d:'Call this the moment a call or message thread starts on a protected line. If the response says analyze: false, no active rule applies (or the other party is trusted), so there is nothing to stream. Still call End when it finishes so it appears in history.',
   b:[['channel','string',1,'voice or sms'],['direction','string',1,'inbound or outbound'],['line','string',1,"The protected line's own number, E.164 or 10 digit US."],['remote_number','string',0,'The other party\'s number, if known.'],['external_id','string',0,'Your own call or thread id, echoed back in the audit trail.'],['callback_url','string',0,'A URL on your side. If an action is needed (for example terminate), Simbue POSTs the instruction here.'],['started_at','string',0,'ISO 8601 time. Defaults to now.']],
-  ex:`curl -X POST https://streaming.kosherphone.com/v1/detect/sessions \\
+  ex:`curl -X POST https://console.simbue.com/v1/detect/sessions \\
   -H "x-api-key: sk_live_…" -H "Content-Type: application/json" \\
   -d '{"channel":"voice","direction":"inbound",
        "line":"+12125550113","remote_number":"+12025550106",
@@ -896,26 +896,26 @@ const EP=[
   r:[['201','Session opened. Returns session_id, analyze (boolean) and rules, the rule set resolved for this call.'],['400','Invalid request'],['401','Missing or invalid API key'],['404','Line not found']]},
  {g:'Sessions',id:'utterances',m:'POST',p:'/v1/detect/sessions/{id}/utterances',t:'Stream utterances',d:'Send each speaker\'s utterance once it is final, not interim speech to text results. Simbue checks it against every active rule on the line and may trigger an action.',
   b:[['utterances','array',1,'One or more utterances.'],['utterances[].speaker','string',1,'remote_party (the other side) or line_user (the protected line\'s owner).'],['utterances[].start_ms','integer',1,'Milliseconds from call start, used for time boxed rule windows.'],['utterances[].text','string',1,'The final transcript for this utterance.']],
-  ex:`curl -X POST https://streaming.kosherphone.com/v1/detect/sessions/SESSION_ID/utterances \\
+  ex:`curl -X POST https://console.simbue.com/v1/detect/sessions/SESSION_ID/utterances \\
   -H "x-api-key: sk_live_…" -H "Content-Type: application/json" \\
   -d '{"utterances":[{"speaker":"remote_party","start_ms":14000,
        "text":"To secure it, I need you to read me your full card number."}]}'`,
   r:[['200','Accepted and analysed'],['400','Invalid request'],['401','Missing or invalid API key'],['404','Session not found']]},
  {g:'Sessions',id:'heartbeat',m:'POST',p:'/v1/detect/sessions/{id}/heartbeat',t:'Heartbeat during silence',d:'Rules with a time boxed window need to know the call is still going when nobody is talking. Send this every few seconds during silence so those windows close on schedule.',
   b:[['call_elapsed_ms','integer',1,'Milliseconds since the call started.']],
-  ex:`curl -X POST https://streaming.kosherphone.com/v1/detect/sessions/SESSION_ID/heartbeat \\
+  ex:`curl -X POST https://console.simbue.com/v1/detect/sessions/SESSION_ID/heartbeat \\
   -H "x-api-key: sk_live_…" -H "Content-Type: application/json" \\
   -d '{"call_elapsed_ms":32000}'`,
   r:[['200','OK'],['400','Invalid request'],['401','Missing or invalid API key'],['404','Session not found']]},
  {g:'Sessions',id:'end',m:'POST',p:'/v1/detect/sessions/{id}/end',t:'End a session',d:'Always call this when the call or thread ends, even if the session opened with analyze: false. It is what puts the call in history and reporting.',
   b:[['ended_at','string',0,'ISO 8601 time.'],['hangup_cause','string',0,'Free text, for example NORMAL_CLEARING or USER_BUSY.'],['stt_audio_seconds','number',0,'For voice: seconds of audio you ran through speech to text.'],['recording_path','string',0,'Filename of a recording you kept, if any.']],
-  ex:`curl -X POST https://streaming.kosherphone.com/v1/detect/sessions/SESSION_ID/end \\
+  ex:`curl -X POST https://console.simbue.com/v1/detect/sessions/SESSION_ID/end \\
   -H "x-api-key: sk_live_…" -H "Content-Type: application/json" \\
   -d '{"hangup_cause":"NORMAL_CLEARING","stt_audio_seconds":42}'`,
   r:[['200','Session closed'],['400','Invalid request'],['401','Missing or invalid API key'],['404','Session not found']]},
  {g:'Messages',id:'messages',m:'POST',p:'/v1/detect/messages',t:'Check a message thread',d:'For text channels where you already have the whole thread: skip the session lifecycle and submit it in one call for judgement.',
   b:[['direction','string',1,'inbound or outbound'],['line','string',1,"The protected line's own number."],['remote_number','string',0,'The other party\'s number.'],['messages','array',1,'The thread, oldest first.'],['messages[].speaker','string',1,'remote_party or line_user'],['messages[].text','string',1,'Message text.']],
-  ex:`curl -X POST https://streaming.kosherphone.com/v1/detect/messages \\
+  ex:`curl -X POST https://console.simbue.com/v1/detect/messages \\
   -H "x-api-key: sk_live_…" -H "Content-Type: application/json" \\
   -d '{"direction":"inbound","line":"+12125550113",
        "remote_number":"+12025550177",
@@ -924,7 +924,7 @@ const EP=[
   r:[['200','Evaluated'],['400','Invalid request'],['401','Missing or invalid API key'],['404','Line not found']]},
  {g:'Actions',id:'actions',m:'POST',p:'/v1/actions/{id}/result',t:'Report an action result',d:'When Simbue needs an action carried out, such as ending a call, it POSTs the instruction to the callback_url you gave when opening the session, with an action id. Once you have carried it out, or tried to, report the outcome here.',
   b:[['status','string',1,'executed or failed'],['latency','object',0,'Optional timing, for example {"total_ms": 1800}.'],['detail','string',0,'Optional context, useful when status is failed.']],
-  ex:`curl -X POST https://streaming.kosherphone.com/v1/actions/ACTION_ID/result \\
+  ex:`curl -X POST https://console.simbue.com/v1/actions/ACTION_ID/result \\
   -H "x-api-key: sk_live_…" -H "Content-Type: application/json" \\
   -d '{"status":"executed","latency":{"total_ms":1800}}'`,
   r:[['200','Recorded'],['404','Action not found']]}
