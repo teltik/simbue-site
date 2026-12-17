@@ -123,6 +123,12 @@ ul.ck li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:8
 .tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--v2);background:#5b4ce01a;padding:3px 9px;border-radius:99px;margin-bottom:10px}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .stack3{display:grid;gap:0;margin-top:-56px;position:relative}
+.kit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:56px;padding:32px;border-radius:20px;border:1px solid #d9d4ff;background:radial-gradient(600px 260px at 100% 0,#e6e1ff 0,transparent 70%),var(--alt)}
+.kit h2{margin:10px 0 8px}.kit p{color:var(--mute);margin:0 0 18px}
+.kit-r{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kit-r li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.kit-r span{font-size:13px;color:var(--mute)}.kit-r .kit-c{grid-column:1/-1;background:var(--v);border-color:var(--v)}.kit-r .kit-c b{color:#fff}.kit-r .kit-c span{color:#dcd7ff}
+@media(max-width:900px){.kit{grid-template-columns:minmax(0,1fr);padding:24px 18px}}
 .tier{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start;background:var(--card);border:1px solid var(--line);padding:28px;position:relative}
 .t1{border-radius:18px 18px 0 0;box-shadow:0 12px 40px #14122b14}
 .t2{border-top:0}
@@ -455,7 +461,7 @@ main.view{overflow-x:clip}
   <a class="nl" href="#developers" data-v="developers">Developers</a>
   <a class="nl" href="#pricing" data-v="pricing">Pricing</a>
   <a class="nl" href="https://console.simbue.com/admin/">Sign in</a>
-  <a class="btn p" href="https://tinyurl.com/meet-davidgoodman">Book a demo</a>
+  <a class="btn p" href="https://console.simbue.com/admin/signup.html">Get started</a>
   </div>
 </div></nav>
 
@@ -466,7 +472,7 @@ main.view{overflow-x:clip}
     <div class="pill"><span class="dot"></span>Real carrier lines, not VoIP</div>
     <h1>The cellular API. <span>Real mobile numbers, programmable.</span></h1>
     <p class="lead">Simbue gives your business real carrier cellular lines. Put a number on an eSIM, route its calls to your own PBX, and control every call and text from one console or one API. Add AI when you want it: ours, your own, or none at all.</p>
-    <div class="cta"><a class="btn p" href="https://tinyurl.com/meet-davidgoodman">Book a demo</a><a class="btn g" href="#developers">For developers</a></div>
+    <div class="cta"><a class="btn p" href="https://console.simbue.com/admin/signup.html">Get started for $20</a><a class="btn g" href="https://tinyurl.com/meet-davidgoodman">Book a demo</a></div>
     
   </div>
   <div class="stage">
@@ -561,7 +567,7 @@ curl https://console.simbue.com/v1/lines \
 <section class="band ctaband"><div class="wrap">
   <h2>Put a real cellular line in your product this week</h2>
   <p class="lead">Start with one number on an eSIM, and connect your PBX in about 20 minutes.</p>
-  <div class="cta"><a class="btn p" href="https://tinyurl.com/meet-davidgoodman">Book a demo</a><a class="btn g" href="#developers">For developers</a></div>
+  <div class="cta"><a class="btn p" href="https://console.simbue.com/admin/signup.html">Get started for $20</a><a class="btn g" href="https://tinyurl.com/meet-davidgoodman">Book a demo</a></div>
 </div></section>
 </main>
 
@@ -574,8 +580,8 @@ curl https://console.simbue.com/v1/lines \
 <div id="fsecs"></div>
 <section class="band ctaband"><div class="wrap">
   <h2>See it working</h2>
-  <p class="lead">Take the console tour, or book a demo and we will set up a live number for you.</p>
-  <div class="cta"><a class="btn p" href="https://tinyurl.com/meet-davidgoodman">Book a demo</a><a class="btn g" href="#console">Console tour</a></div>
+  <p class="lead">Open an account and have three live lines in minutes with the starter kit, or book a demo and we will walk you through it.</p>
+  <div class="cta"><a class="btn p" href="https://console.simbue.com/admin/signup.html">Get started</a><a class="btn g" href="https://tinyurl.com/meet-davidgoodman">Book a demo</a></div>
 </div></section>
 </main>
 
@@ -690,6 +696,22 @@ curl https://console.simbue.com/v1/lines \
     </div>
   </div>
 
+  <div class="kit" id="starter-kit">
+    <div class="kit-l">
+      <div class="pill"><span class="dot"></span>Starter kit</div>
+      <h2>Try every layer for $20</h2>
+      <p>Open a business account and get three working lines to test voice, texts, data and Guardian AI. The kit is priced at $15, and the other $5 stays in your wallet for testing.</p>
+      <div class="cta"><a class="btn p" href="https://console.simbue.com/admin/signup.html">Get started</a></div>
+    </div>
+    <ul class="kit-r">
+      <li><b>Physical SIM</b><span>Shipped to you</span></li>
+      <li><b>eSIM</b><span>Installed by QR code</span></li>
+      <li><b>Virtual line</b><span>For your PBX or app</span></li>
+      <li><b>First month</b><span>Of all 3 numbers</span></li>
+      <li class="kit-c"><b>$5 credit</b><span>For calls, texts, data and AI</span></li>
+    </ul>
+  </div>
+
   <h2 style="margin-top:72px">Questions</h2>
   <div id="faq"></div>
 </div></section>
@@ -767,6 +789,7 @@ const sip=[['SIP server','Shown in your console after sign in'],['Port and trans
 document.getElementById('sip').innerHTML=sip.map(r=>`<tr><th style="width:42%">${r[0]}</th><td><code>${r[1]}</code></td></tr>`).join('');
 
 const faq=[
+ ['What is in the starter kit?','For $20 you get a shipped physical SIM, an eSIM, a virtual line and the first month of all three numbers. The kit itself is $15, and the other $5 stays in your wallet to test calls, texts, data and Guardian AI. You can buy the kit right after you sign up. To add more numbers, verify your company.'],
  ['How does billing work?','You keep a prepaid wallet. Calls, texts and AI checks are drawn from it as they happen, and number fees monthly. Turn on auto refill so a line never stops, and get an alert when the balance runs low.'],
  ['Is a number really a mobile line?','Yes. Every Simbue number is a real carrier mobile line, not a VoIP number. It can live on an eSIM in a phone, on your PBX, or both at the same time.'],
  ['Do I have to use Guardian AI?','No. AI is optional and priced separately. A line with Guardian off pays only the number and service rates. You choose which numbers and rules use it, and how much of each call it checks.'],
