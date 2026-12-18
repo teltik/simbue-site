@@ -47,7 +47,7 @@ p{margin:0 0 1em;max-width:66ch}
 /* nav */
 nav.top{position:sticky;top:0;z-index:20;background:#14122bf2;backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid #ffffff14}
 nav.top .wrap{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px max(5vw,16px)}
-.logo{font-weight:800;font-size:22px;color:#fff;text-decoration:none;margin-right:auto;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.logo{font-weight:800;font-size:22px;color:#fff;text-decoration:none;margin-right:auto;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}.logo img{display:block;height:28px;width:auto}
 .logo b{color:var(--lav);font-weight:800}
 .logo i{width:28px;height:28px;border-radius:8px;background:#ffffff14;display:grid;place-items:center;font-style:normal}
 nav.top a.nl{color:#d8d5f0;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
@@ -387,7 +387,7 @@ ul.ck.dk li::before{border-color:var(--a)}
 .rin b{display:block}.rin small{color:var(--mute)}
 .rhub{margin:16px 0 16px 20px;padding:12px 16px;border-radius:14px;background:var(--a);color:#fff;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;position:relative}
 .rhub::before{content:"";position:absolute;left:4px;top:-16px;height:16px;border-left:2px dashed var(--ab)}
-.rlogo{font-weight:800;font-size:18px;letter-spacing:-.02em}.rlogo b{color:#d9d4ff}
+.rlogo{height:18px;width:auto;align-self:center}
 .rhub small{color:#e2deff}
 .routes{display:grid;gap:10px;margin-left:44px;position:relative}
 .routes::before{content:"";position:absolute;left:-24px;top:-16px;bottom:26px;border-left:2px dashed var(--ab)}
@@ -470,7 +470,7 @@ main.view{overflow-x:clip}
 </head>
 <body>
 <nav class="top" aria-label="Main"><div class="wrap">
-  <a class="logo" href="#home"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b9b0ff" stroke-width="2.2"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg></i><span>sim<b>bue</b></span></a>
+  <a class="logo" href="#home"><img src="/simbue-logo.svg" alt="simbue" width="110" height="28"></a>
   <button class="mtog" id="mtog" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   <div class="navl" id="mnav">
   <a class="nl" href="#home" data-v="home">Product</a>
@@ -497,7 +497,7 @@ main.view{overflow-x:clip}
     <div class="rcard" aria-label="How Simbue routes a call">
       <div class="cc-h"><span class="live">● LIVE</span><span>Incoming call</span></div>
       <div class="rin"><div class="av"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></div><div><b>+1 202 555 0106</b><small>calling +1 212 555 0113</small></div></div>
-      <div class="rhub"><span class="rlogo">sim<b>bue</b></span><small>real carrier line · routing · call log</small></div>
+      <div class="rhub"><img class="rlogo" src="/simbue-logo-white.svg" alt="simbue" width="71" height="18"><small>real carrier line · routing · call log</small></div>
       <div class="routes">
         <div class="rt1 on"><i></i><b>Your PBX</b><small>desk phones, menus, extensions</small><em>PBX first</em></div>
         <div class="rt1 on"><i></i><b>Cell phone</b><small>eSIM, backup if the PBX is down</small><em>ring together</em></div>
