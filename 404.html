@@ -40,6 +40,14 @@ p{color:var(--mute);font-size:17px;line-height:1.55;margin:0 0 28px}
 a:focus-visible{outline:3px solid #6fe0bf;outline-offset:2px}
 footer{padding:20px 24px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;text-align:center}
 </style>
+<script>
+/* A known page with stray punctuation or case after it (simbue.com/demo, copied from an
+   email or typed off a banner): go to the real page instead of "not found". */
+(function () {
+  var m = location.pathname.toLowerCase().match(/^\/(demo|start)(?:[\/.,;:!?)\]'"]|%2c|%29|%22|%27)*$/);
+  if (m) location.replace("/" + m[1] + "/" + location.search + location.hash);
+})();
+</script>
 </head>
 <body>
 <header><a class="logo" href="/"><img src="/simbue-logo.svg" alt="simbue" width="110" height="28"></a></header>
