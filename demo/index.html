@@ -2,16 +2,271 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Book a demo · Simbue</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="description" content="Book a 30 minute Simbue demo: real mobile numbers for AI agents, PBXs and apps. Not VoIP. No physical SIM required.">
+<link rel="canonical" href="https://simbue.com/demo/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<!-- simbue.com/demo: the "Book a demo" and "Talk to us" buttons point here, so the
-     booking page can change without touching the site's links or anything printed. -->
-<meta http-equiv="refresh" content="0; url=https://bookings.cloud.microsoft/book/MeetingwithDavid@teltik.com">
-<script>location.replace("https://bookings.cloud.microsoft/book/MeetingwithDavid@teltik.com");</script>
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#091434">
+<meta property="og:title" content="Book a Simbue demo">
+<meta property="og:description" content="Real mobile numbers for AI agents. 30 minutes, on Teams.">
+<meta property="og:image" content="https://simbue.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Simbue brand: navy #091434 to #0C2C80, cyan #60C4FF, soft blue #AAD7FF, orange #FF8A3D for the one action. */
+:root{--n1:#091434;--n2:#0C2C80;--cy:#60C4FF;--sb:#AAD7FF;--or:#FF8A3D;--or2:#ff7a24;--ink:#0B1A44;--mute:#5b6683;--line:#dde4f2;--card:#fff;--bad:#d64545}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:16px/1.55 Inter,system-ui,sans-serif;color:#fff;min-height:100vh;
+  background:radial-gradient(900px 520px at 85% -10%,#1a4fd6 0%,transparent 60%),radial-gradient(700px 500px at -10% 110%,#0f3aa8 0%,transparent 55%),linear-gradient(160deg,var(--n1),var(--n2))}
+a{color:var(--sb)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px max(5vw,18px);max-width:1180px;margin:0 auto}
+header img{height:30px;display:block}
+header a.back{color:var(--sb);text-decoration:none;font-size:15px}
+header a.back:hover{color:#fff}
+main{max-width:1180px;margin:0 auto;padding:8px max(5vw,18px) 64px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(24px,4vw,56px);row-gap:20px;align-items:start}
+main{grid-template-areas:"top card" "more card"}
+.intro.top{grid-area:top}.intro.more{grid-area:more;padding-top:0}.card{grid-area:card}
+@media (max-width:880px){main{grid-template-columns:1fr;grid-template-areas:"top" "card" "more"}.intro.more{padding-top:8px}.lead{margin-bottom:4px}}
+.intro{padding-top:clamp(8px,4vw,40px)}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cy)}
+.kicker i{width:9px;height:9px;background:var(--cy);clip-path:polygon(0 0,65% 0,100% 35%,100% 100%,0 100%)}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:.35em 0 .4em;text-wrap:balance}
+.lead{font-size:18px;color:var(--sb);max-width:34ch;margin:0 0 28px}
+.facts{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px}
+.facts li{display:flex;gap:12px;align-items:flex-start;color:#e6efff}
+.facts svg{flex:none;margin-top:3px}
+.cover{border-top:1px solid #ffffff1f;padding-top:22px}
+.cover h2{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--sb);margin:0 0 10px;font-weight:600}
+.cover p{margin:0 0 8px;color:#d4e3ff;max-width:44ch}
+.def{margin-top:26px;font-size:14px;color:#9fb8e8}
+.def b{color:#fff;font-weight:700}
+/* card */
+.card{background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 30px 80px #02081f66,0 0 0 1px #ffffff10;overflow:hidden}
+.card .hd{padding:22px 26px 6px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.card h3{margin:0;font-size:20px;letter-spacing:-.01em}
+.tz{font-size:13px;color:var(--mute)}
+.body{padding:12px 26px 26px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.day{scroll-snap-align:start;flex:none;width:68px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 0 8px;text-align:center;cursor:pointer;font:inherit;color:var(--ink)}
+.day small{display:block;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.day b{display:block;font-size:22px;line-height:1.15}
+.day em{display:block;font-style:normal;font-size:11px;color:var(--mute)}
+.day:hover{border-color:#1A8FE0}
+.day[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.day[aria-pressed=true] small,.day[aria-pressed=true] em{color:var(--sb)}
+.label{font-size:13px;font-weight:600;color:var(--mute);margin:10px 0 8px}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.time{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:44px;font:600 15px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.time:hover{border-color:#1A8FE0;color:#1A8FE0}
+.time[aria-pressed=true]{background:#1A8FE0;border-color:#1A8FE0;color:#fff}
+form{display:none;margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+form.on{display:block}
+.picked{display:flex;align-items:center;gap:10px;background:#eef6ff;border:1px solid #cfe6ff;border-radius:12px;padding:11px 14px;margin-bottom:16px;font-weight:600}
+.picked button{margin-left:auto;background:none;border:0;color:#1A8FE0;font:600 14px Inter,sans-serif;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:5px}
+.f.full{grid-column:1/-1}
+.f label{font-size:13px;font-weight:600}
+.f label span{font-weight:400;color:var(--mute)}
+input,textarea{font:inherit;color:var(--ink);border:1px solid #cdd6ea;border-radius:10px;padding:11px 12px;background:#fff;width:100%}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:#1A8FE0;box-shadow:0 0 0 3px #1A8FE033}
+.hc{margin-top:14px;min-height:0}
+.go{margin-top:16px;width:100%;min-height:50px;border:0;border-radius:12px;background:var(--or);color:#fff;font:700 16px Inter,sans-serif;cursor:pointer;box-shadow:0 10px 26px #ff8a3d55}
+.go:hover{background:var(--or2)}
+.go:disabled{opacity:.6;cursor:wait}
+.small{font-size:13px;color:var(--mute);margin:12px 0 0}
+.msg{display:none;margin-top:12px;padding:10px 12px;border-radius:10px;font-size:14px;background:#fdeeee;color:#8d2323;border:1px solid #f3cccc}
+.msg.on{display:block}
+.state{padding:28px 26px 30px;text-align:center}
+.state p{color:var(--mute);margin:0 auto 14px;max-width:40ch}
+.state .big{font-size:22px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--or);color:#fff;font-weight:700;text-decoration:none}
+.ok-ic{width:56px;height:56px;border-radius:50%;background:#e8f7ee;display:grid;place-items:center;margin:0 auto 14px}
+.skel{height:64px;border-radius:12px;background:linear-gradient(90deg,#eef2f9,#f7f9fd,#eef2f9);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+footer{text-align:center;font-size:13px;color:#8ea6d6;padding:0 18px 28px}
+</style>
 </head>
 <body>
-<p><a href="https://bookings.cloud.microsoft/book/MeetingwithDavid@teltik.com">Book a time with us</a></p>
+<header>
+  <a href="/" aria-label="Simbue home"><img src="/simbue-logo-white.svg" alt="simbue"></a>
+  <a class="back" href="/">Back to simbue.com</a>
+</header>
+
+<main>
+  <section class="intro top">
+    <span class="kicker"><i></i>Book a demo</span>
+    <h1>Real mobile numbers for AI agents.</h1>
+    <p class="lead">Not VoIP. No physical SIM required. See it working in 30 minutes.</p>
+  </section>
+  <section class="intro more">
+    <ul class="facts">
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60C4FF" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 minutes, at a time that suits you</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60C4FF" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>On Microsoft Teams. The invite comes by email</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60C4FF" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>A live call and text on a real number</li>
+    </ul>
+    <div class="cover">
+      <h2>What we'll cover</h2>
+      <p>Ringing your agent, PBX, server or a real phone over SIP. Texting by API and webhook. AI rules on every call, with your own AI or ours. Pricing for your volume.</p>
+    </div>
+    <p class="def"><b>simbue</b> (v.) to imbue a SIM into software.</p>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <div id="pick">
+      <div class="hd"><h3>Pick a time</h3><span class="tz" id="tz"></span></div>
+      <div class="body">
+        <div class="days" id="days" role="group" aria-label="Day"><div class="skel" style="flex:1"></div></div>
+        <div class="label" id="tlabel"></div>
+        <div class="times" id="times" role="group" aria-label="Time"></div>
+        <form id="form" novalidate>
+          <div class="picked"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A8FE0" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="when"></span><button type="button" id="change">Change</button></div>
+          <div class="grid">
+            <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="120"></div>
+            <div class="f"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+            <div class="f"><label for="company">Company <span>(optional)</span></label><input id="company" name="company" autocomplete="organization" maxlength="160"></div>
+            <div class="f"><label for="phone">Mobile <span>(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+            <div class="f full"><label for="notes">What are you building? <span>(optional)</span></label><textarea id="notes" name="notes" maxlength="1000" placeholder="An AI receptionist, a PBX, texting for an app..."></textarea></div>
+          </div>
+          <div class="hc" id="hc"></div>
+          <div class="msg" id="msg" role="alert"></div>
+          <button class="go" id="go" type="submit">Book my demo</button>
+          <p class="small">We use your details only to run this meeting. <a href="/" style="color:#1A8FE0">simbue.com</a></p>
+        </form>
+      </div>
+    </div>
+    <div id="done" class="state" hidden>
+      <div class="ok-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1f9d55" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <div class="big">You're booked</div>
+      <p id="doneWhen"></p>
+      <p>The Teams invite is on its way to <b id="doneEmail"></b>. Accept it to add the meeting to your calendar.</p>
+      <a class="btn2" href="/">Back to simbue.com</a>
+    </div>
+    <div id="off" class="state" hidden>
+      <div class="big">Pick a time with us</div>
+      <p>Choose a time that suits you on our booking calendar.</p>
+      <a class="btn2" href="https://bookings.cloud.microsoft/book/MeetingwithDavid@teltik.com">Open the booking calendar</a>
+    </div>
+  </section>
+</main>
+<footer>Simbue · simbue.com</footer>
+
+<script>
+(() => {
+  const API = "https://console.simbue.com/v1/public/booking";
+  const $ = (id) => document.getElementById(id);
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const fmt = (o) => new Intl.DateTimeFormat(undefined, { timeZone: zone, ...o });
+  const fTime = fmt({ hour: "numeric", minute: "2-digit" });
+  const fLong = fmt({ weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+  const fWd = fmt({ weekday: "short" }), fDay = fmt({ day: "numeric" }), fMon = fmt({ month: "short" });
+  const fKey = new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" });
+  $("tz").textContent = "Times in " + zone.replace(/_/g, " ");
+  let byDay = new Map(), dayKey = null, start = null, hcKey = null, hcId = null, length = 30;
+
+  function off() { $("pick").hidden = true; $("off").hidden = false; }
+
+  async function load(keepDay) {
+    let data;
+    try { const r = await fetch(API, { cache: "no-store" }); data = await r.json(); } catch { return off(); }
+    if (!data || !data.available) return off();
+    length = data.length_min || 30;
+    // Regroup by the visitor's own date: a 9am New York slot can be the next day in Tokyo.
+    byDay = new Map();
+    for (const d of data.days) for (const s of d.slots) {
+      const k = fKey.format(new Date(s));
+      if (!byDay.has(k)) byDay.set(k, []);
+      byDay.get(k).push(s);
+    }
+    if (!byDay.size) { $("days").innerHTML = ""; $("tlabel").textContent = "No times are open right now."; return; }
+    if (data.human_check && !hcKey) loadHumanCheck(data.human_check);
+    renderDays(keepDay && byDay.has(dayKey) ? dayKey : byDay.keys().next().value);
+  }
+
+  function renderDays(sel) {
+    const box = $("days"); box.innerHTML = "";
+    for (const [k, slots] of byDay) {
+      const at = new Date(slots[0]);
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "day"; b.setAttribute("aria-pressed", k === sel);
+      b.innerHTML = `<small>${fWd.format(at)}</small><b>${fDay.format(at)}</b><em>${fMon.format(at)}</em>`;
+      b.setAttribute("aria-label", fmt({ weekday: "long", month: "long", day: "numeric" }).format(at));
+      b.onclick = () => { renderDays(k); };
+      box.appendChild(b);
+    }
+    dayKey = sel; renderTimes();
+  }
+
+  function renderTimes() {
+    const box = $("times"); box.innerHTML = "";
+    const slots = byDay.get(dayKey) || [];
+    $("tlabel").textContent = slots.length ? `${slots.length} times open` : "";
+    for (const s of slots) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "time"; b.textContent = fTime.format(new Date(s));
+      b.setAttribute("aria-pressed", s === start);
+      b.onclick = () => pickTime(s);
+      box.appendChild(b);
+    }
+  }
+
+  function pickTime(s) {
+    start = s; renderTimes();
+    $("when").textContent = fLong.format(new Date(s)) + ` · ${length} min`;
+    $("form").classList.add("on"); $("msg").classList.remove("on");
+    $("name").focus({ preventScroll: true });
+    $("form").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  $("change").onclick = () => { start = null; $("form").classList.remove("on"); renderTimes(); $("days").scrollIntoView({ behavior: "smooth", block: "nearest" }); };
+
+  function loadHumanCheck(key) {
+    hcKey = key;
+    window.onSimbueHc = () => { hcId = window.turnstile.render("#hc", { sitekey: key, theme: "light", size: "flexible" }); };
+    const sc = document.createElement("script");
+    sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onSimbueHc";
+    sc.async = true; document.head.appendChild(sc);
+  }
+
+  function say(t) { $("msg").textContent = t; $("msg").classList.add("on"); }
+
+  $("form").onsubmit = async (e) => {
+    e.preventDefault();
+    const v = (id) => $(id).value.trim();
+    if (v("name").length < 2) return say("Please add your name."), $("name").focus();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) return say("Please add a valid email so we can send the invite."), $("email").focus();
+    const body = { start, name: v("name"), email: v("email"), company: v("company"), phone: v("phone"), notes: v("notes") };
+    if (hcKey) {
+      body.human_check = window.turnstile && hcId != null ? window.turnstile.getResponse(hcId) : "";
+      if (!body.human_check) return say("Please confirm you're human, then book.");
+    }
+    $("go").disabled = true; $("go").textContent = "Booking...";
+    try {
+      const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      const data = await r.json().catch(() => ({}));
+      if (r.status === 201) {
+        $("pick").hidden = true; $("done").hidden = false;
+        $("doneWhen").textContent = fLong.format(new Date(data.start)) + ` (${zone.replace(/_/g, " ")}), ${data.length_min} minutes.`;
+        $("doneEmail").textContent = body.email;
+        return;
+      }
+      say(data.error || "Something went wrong. Please try again.");
+      if (r.status === 409) { start = null; $("form").classList.remove("on"); await load(true); $("tlabel").textContent = "That time was just taken. Please pick another."; }
+    } catch { say("We couldn't reach the booking calendar. Please try again in a moment."); }
+    finally {
+      $("go").disabled = false; $("go").textContent = "Book my demo";
+      if (hcKey && window.turnstile && hcId != null) window.turnstile.reset(hcId);
+    }
+  };
+
+  load();
+})();
+</script>
 </body>
 </html>
